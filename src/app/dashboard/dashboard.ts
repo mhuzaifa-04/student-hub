@@ -6,7 +6,7 @@ import {
 
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-
+import { Console } from 'node:console';
 import { ProfileService } from '../services/profile.service';
 import { TaskService } from '../services/task.service';
 import { NoteService } from '../services/note.service';
@@ -22,7 +22,7 @@ import { Note } from '../models/Note';
 
   imports: [
     CommonModule
-    
+
   ],
 
   templateUrl: './dashboard.html',
