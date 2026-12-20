@@ -1,0 +1,116 @@
+
+<div class="audio-library container py-4">
+
+  <div class="library-header">
+    <div>
+      <h2><i class="bi bi-headphones me-2"></i>Audio Library</h2>
+      <p>Browse and listen to available recordings.</p>
+    </div>
+
+    <button
+      class="btn btn-outline-primary"
+      (click)="loadRecordings()"
+      [disabled]="loading"
+    >
+      <i class="bi bi-arrow-clockwise me-1"></i>
+      Refresh
+    </button>
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (activePlaybackUrl) {
+    <div class="player-card mb-4">
+      <div class="player-heading">
+        <i class="bi bi-soundwave"></i>
+        <div>
+          <strong>Now Playing</strong>
+          <div>{{ activeRecordingTitle }}</div>
+        </div>
+      </div>
+
+      <audio
+        class="audio-player"
+        [src]="activePlaybackUrl"
+        controls
+        autoplay
+      >
+        Your browser does not support audio playback.
+      </audio>
+    </div>
+  }
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner-border text-primary"></div>
+      <p>Loading recordings...</p>
+    </div>
+  } @else if (recordings.length === 0) {
+    <div class="empty-state">
+      <i class="bi bi-music-note-list"></i>
+      <h4>No recordings available</h4>
+      <p>There are currently no audio recordings in the library.</p>
+    </div>
+  } @else {
+    <div class="library-summary">
+      {{ recordings.length }} recording(s) available
+    </div>
+
+    <div class="recordings-grid">
+      @for (recording of recordings; track recording.id) {
+        <div class="recording-card">
+
+          <div class="recording-icon">
+            <i class="bi bi-file-earmark-music"></i>
+          </div>
+
+          <div class="recording-info">
+            <h5>{{ recording.title }}</h5>
+
+            @if (recording.description) {
+              <p class="description">
+                {{ recording.description }}
+              </p>
+            }
+
+            <div class="recording-meta">
+              @if (recording.category) {
+                <span class="category">
+                  {{ recording.category }}
+                </span>
+              }
+
+              <span>{{ formatFileSize(recording.file_size) }}</span>
+            </div>
+
+            <small class="upload-date">
+              Uploaded {{ recording.created_at | date:'mediumDate' }}
+            </small>
+          </div>
+
+          <button
+            class="btn btn-primary play-button"
+            (click)="playRecording(recording)"
+            [disabled]="loadingPlaybackId !== null"
+          >
+            @if (loadingPlaybackId === recording.id) {
+              <span class="spinner-border spinner-border-sm"></span>
+            } @else if (activeRecordingId === recording.id) {
+              <i class="bi bi-play-fill"></i>
+            } @else {
+              <i class="bi bi-play-fill"></i>
+            }
+
+            Play
+          </button>
+
+        </div>
+      }
+    </div>
+  }
+
+</div>

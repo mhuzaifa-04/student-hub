@@ -29,6 +29,7 @@ export class Navbar implements OnInit {
 
   isAdmin = false;
   userName = '';
+  showAudioMenu = false;
 
   constructor(
     private profileService: ProfileService,

@@ -8,6 +8,8 @@ import { TasksComponent } from './tasks/tasks';
 import { NotesComponent } from './notes/notes';
 import { ResourcesComponent } from './resources/resources';
 import { Admin } from './admin/admin';
+import { AudioUpload } from './Audio/upload/audio_upload';
+import { AudioLibrary } from './Audio/library/audio_library';
 
 import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
@@ -78,6 +80,19 @@ export const routes: Routes = [
   path: 'profile',
   component: ProfileComponent,
   canActivate: [authGuard]
+},
+{
+  path:'Audio/upload/audio_upload',
+  component: AudioUpload,
+  canActivate: [authGuard]
+},
+{
+  path:'Audio/library/audio_library',
+  component: AudioLibrary,
+  canActivate: [
+    authGuard,
+    adminGuard
+  ]
 },
 
 

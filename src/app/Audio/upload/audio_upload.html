@@ -1,0 +1,188 @@
+
+<div class="audio-upload-container container py-4">
+
+  <div class="page-heading">
+    <div>
+      <h2>
+        <i class="bi bi-cloud-upload me-2"></i>
+        Upload Audio
+      </h2>
+      <p>Upload and manage audio recordings in your library.</p>
+    </div>
+  </div>
+
+  <div class="upload-card">
+
+    <form (ngSubmit)="startUpload()">
+
+      <!-- Audio file -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">
+          Select Audio File
+        </label>
+
+        <div class="file-drop-area">
+          <i class="bi bi-file-earmark-music"></i>
+
+          <h5>Choose an audio file</h5>
+          <p>MP3, WAV, M4A, AAC, OGG, FLAC and WebM</p>
+
+          <input
+            type="file"
+            class="form-control"
+            accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.webm"
+            (change)="onFileSelected($event)"
+            [disabled]="uploading"
+          />
+
+          @if (selectedFile) {
+            <div class="selected-file">
+              <i class="bi bi-file-earmark-check me-2"></i>
+              {{ selectedFile.name }}
+              <span>({{ formattedSize }})</span>
+            </div>
+          }
+        </div>
+
+        <small class="text-muted">
+          Maximum file size: 5 GB
+        </small>
+      </div>
+
+      <!-- Title -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Audio Title <span class="text-danger">*</span>
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="title"
+          [(ngModel)]="title"
+          placeholder="Enter audio title"
+          required
+          maxlength="200"
+          [disabled]="uploading"
+        />
+      </div>
+
+      <!-- Category -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Category
+        </label>
+
+        <select
+          class="form-select"
+          name="category"
+          [(ngModel)]="category"
+          [disabled]="uploading"
+        >
+          <option value="">Select category</option>
+
+          @for (item of categories; track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">
+          Description
+        </label>
+
+        <textarea
+          class="form-control"
+          name="description"
+          [(ngModel)]="description"
+          rows="4"
+          placeholder="Enter a short description..."
+          maxlength="2000"
+          [disabled]="uploading"
+        ></textarea>
+      </div>
+
+      <!-- Error -->
+      @if (errorMessage) {
+        <div class="alert alert-danger">
+          <i class="bi bi-exclamation-circle me-2"></i>
+          {{ errorMessage }}
+        </div>
+      }
+
+      <!-- Success -->
+      @if (successMessage) {
+        <div class="alert alert-success">
+          <i class="bi bi-check-circle me-2"></i>
+          {{ successMessage }}
+        </div>
+      }
+
+      <!-- Progress -->
+      @if (uploading) {
+        <div class="progress-section mb-4">
+
+          <div class="d-flex justify-content-between mb-2">
+            <strong>{{ statusMessage }}</strong>
+            <strong>{{ progress }}%</strong>
+          </div>
+
+          <div
+            class="progress"
+            role="progressbar"
+            [attr.aria-valuenow]="progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div
+              class="progress-bar progress-bar-striped progress-bar-animated"
+              [style.width.%]="progress"
+            ></div>
+          </div>
+
+          <small class="text-muted mt-2 d-block">
+            {{ formatFileSize(uploadedBytes) }}
+            / {{ formattedSize }}
+          </small>
+        </div>
+      }
+
+      <!-- Actions -->
+      <div class="form-actions">
+
+        @if (!uploading) {
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="!canUpload"
+          >
+            <i class="bi bi-cloud-arrow-up me-2"></i>
+            Upload Audio
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="resetForm()"
+          >
+            Reset
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="btn btn-danger"
+            (click)="cancelUpload()"
+            [disabled]="cancelling"
+          >
+            <i class="bi bi-x-circle me-2"></i>
+            {{ cancelling ? 'Cancelling...' : 'Cancel Upload' }}
+          </button>
+        }
+
+      </div>
+
+    </form>
+  </div>
+</div>

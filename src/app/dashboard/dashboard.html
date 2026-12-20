@@ -11,416 +11,247 @@
 </div> -->
 
 <div class="hero-section">
-
   <div class="hero-left">
-
-    <span class="hero-badge">
-      Student Hub
-    </span>
+    <span class="hero-badge"> Student Hub </span>
 
     <h1>
-
       👋 Welcome Back,
 
       <span>{{ userName }}</span>
-
     </h1>
 
-    <p>
-
-      Stay organized, manage your academic work
-      and achieve your goals efficiently.
-
-    </p>
+    <p>Stay organized, manage your academic work and achieve your goals efficiently.</p>
 
     <div class="hero-buttons">
+      <button class="hero-btn primary-btn">
+        <!-- <img src="assets/icons/task.webp" alt="Add Task"> -->
 
-  <button class="hero-btn primary-btn">
+        <span>Add Task</span>
+      </button>
 
-      <!-- <img src="assets/icons/task.webp" alt="Add Task"> -->
+      <button class="hero-btn secondary-btn">
+        <!-- <img src="assets/icons/note.webp" alt="Add Note"> -->
 
-      <span>Add Task</span>
+        <span>Add Note</span>
+      </button>
 
-  </button>
+      <button class="hero-btn light-btn">
+        <!-- <img src="assets/icons/folder.webp" alt="Resources"> -->
 
-  <button class="hero-btn secondary-btn">
-
-      <!-- <img src="assets/icons/note.webp" alt="Add Note"> -->
-
-      <span>Add Note</span>
-
-  </button>
-
-  <button class="hero-btn light-btn">
-
-      <!-- <img src="assets/icons/folder.webp" alt="Resources"> -->
-
-      <span>Resources</span>
-
-  </button>
-
-</div>
-
+        <span>Resources</span>
+      </button>
+    </div>
   </div>
 
   <div class="hero-right">
-
-   <img
-  src="assets/icons/dashboard.webp"
-  class="hero-image"
-  alt="Dashboard">
-  /* (error)="console.log('Image failed')"> */
-
+    <img src="assets/icons/dashboard.webp" class="hero-image" alt="Dashboard" />
+    /* (error)="console.log('Image failed')"> */
   </div>
-
 </div>
 <div class="container py-5">
-
   <!-- STATISTICS -->
 
   <div class="row g-3 mb-5">
-
     <div class="col-md-4 col-lg">
-
       <div class="card h-100 shadow-sm">
-
         <div class="card-body">
-
-          <p class="text-muted mb-2">
-            Total Tasks
-          </p>
+          <p class="text-muted mb-2">Total Tasks</p>
 
           <h2>
             {{ totalTasks }}
           </h2>
-
         </div>
-
       </div>
-
     </div>
 
-
     <div class="col-md-4 col-lg">
-
       <div class="card h-100 shadow-sm">
-
         <div class="card-body">
-
-          <p class="text-muted mb-2">
-            Pending
-          </p>
+          <p class="text-muted mb-2">Pending</p>
 
           <h2>
             {{ pendingTasks }}
           </h2>
-
         </div>
-
       </div>
-
     </div>
 
-
     <div class="col-md-4 col-lg">
-
       <div class="card h-100 shadow-sm">
-
         <div class="card-body">
-
-          <p class="text-muted mb-2">
-            Completed
-          </p>
+          <p class="text-muted mb-2">Completed</p>
 
           <h2>
             {{ completedTasks }}
           </h2>
-
         </div>
-
       </div>
-
     </div>
 
-
     <div class="col-md-6 col-lg">
-
       <div class="card h-100 shadow-sm">
-
         <div class="card-body">
-
-          <p class="text-muted mb-2">
-            Notes
-          </p>
+          <p class="text-muted mb-2">Notes</p>
 
           <h2>
             {{ totalNotes }}
           </h2>
-
         </div>
-
       </div>
-
     </div>
 
-
     <div class="col-md-6 col-lg">
-
       <div class="card h-100 shadow-sm">
-
         <div class="card-body">
-
-          <p class="text-muted mb-2">
-            Resources
-          </p>
+          <p class="text-muted mb-2">Resources</p>
 
           <h2>
             {{ totalResources }}
           </h2>
-
         </div>
-
       </div>
-
     </div>
-
   </div>
-
 
   <!-- RECENT DATA -->
 
   <div class="row g-4">
+    <!-- RECENT TASKS -->
 
-<!-- RECENT TASKS -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h4 class="mb-4">Recent Tasks</h4>
 
-<div class="col-lg-6">
+          <!-- NO TASKS -->
 
-  <div class="card shadow-sm h-100">
+          @if (recentTasks.length === 0) {
+            <p class="text-muted">No tasks yet.</p>
+          } @else {
+            <!-- TASK LIST -->
 
-    <div class="card-body">
+            @for (task of paginatedTasks; track task.id) {
+              <div class="border-bottom py-3">
+                <div class="d-flex justify-content-between align-items-center">
+                  <strong>
+                    {{ task.title }}
+                  </strong>
 
-      <h4 class="mb-4">
-        Recent Tasks
-      </h4>
+                  <span class="badge bg-secondary">
+                    {{ task.status }}
+                  </span>
+                </div>
 
+                <div>
+                  <small class="text-muted">
+                    {{ task.category }}
 
-      <!-- NO TASKS -->
+                    ·
 
-      @if (recentTasks.length === 0) {
+                    {{ task.priority }}
+                  </small>
+                </div>
+              </div>
+            }
 
-        <p class="text-muted">
-          No tasks yet.
-        </p>
+            <!-- TASK PAGINATION -->
 
-      } @else {
+            @if (tasksTotalPages > 1) {
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <!-- PREVIOUS -->
 
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  [disabled]="tasksPage === 1"
+                  (click)="previousTasksPage()"
+                >
+                  Previous
+                </button>
 
-        <!-- TASK LIST -->
+                <!-- PAGE NUMBER -->
 
-        @for (
-          task of paginatedTasks;
-          track task.id
-        ) {
+                <span> Page {{ tasksPage }} of {{ tasksTotalPages }} </span>
 
-          <div class="border-bottom py-3">
+                <!-- NEXT -->
 
-            <div
-              class="d-flex
-                     justify-content-between
-                     align-items-center">
-
-              <strong>
-                {{ task.title }}
-              </strong>
-
-
-              <span class="badge bg-secondary">
-                {{ task.status }}
-              </span>
-
-            </div>
-
-
-            <div>
-
-              <small class="text-muted">
-
-                {{ task.category }}
-
-                ·
-
-                {{ task.priority }}
-
-              </small>
-
-            </div>
-
-          </div>
-
-        }
-
-
-        <!-- TASK PAGINATION -->
-
-        @if (tasksTotalPages > 1) {
-
-          <div
-            class="d-flex
-                   justify-content-between
-                   align-items-center
-                   mt-4">
-
-            <!-- PREVIOUS -->
-
-            <button
-              type="button"
-              class="btn btn-sm btn-outline-primary"
-              [disabled]="tasksPage === 1"
-              (click)="previousTasksPage()">
-
-              Previous
-
-            </button>
-
-
-            <!-- PAGE NUMBER -->
-
-            <span>
-
-              Page {{ tasksPage }}
-              of {{ tasksTotalPages }}
-
-            </span>
-
-
-            <!-- NEXT -->
-
-            <button
-              type="button"
-              class="btn btn-sm btn-outline-primary"
-              [disabled]="tasksPage === tasksTotalPages"
-              (click)="nextTasksPage()">
-
-              Next
-
-            </button>
-
-          </div>
-
-        }
-
-      }
-
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-primary"
+                  [disabled]="tasksPage === tasksTotalPages"
+                  (click)="nextTasksPage()"
+                >
+                  Next
+                </button>
+              </div>
+            }
+          }
+        </div>
+      </div>
     </div>
-
-  </div>
-
-</div>
 
     <!-- RECENT NOTES -->
 
     <div class="col-lg-6">
-
       <div class="card shadow-sm h-100">
-
         <div class="card-body">
-
-          <h4 class="mb-4">
-            Recent Notes
-          </h4>
-
+          <h4 class="mb-4">Recent Notes</h4>
 
           @if (recentNotes.length === 0) {
-
-            <p class="text-muted">
-              No notes yet.
-            </p>
-
+            <p class="text-muted">No notes yet.</p>
           }
 
+          @for (note of paginatedNotes; track note.id) {
+            <div class="border-bottom py-3">
+              <strong>
+                {{ note.title }}
+              </strong>
 
-         @for (
-              note of paginatedNotes; track note.id ) {
+              @if (note.subject) {
+                <div>
+                  <small class="text-muted">
+                    {{ note.subject }}
+                  </small>
+                </div>
+              }
 
-              <div class="border-bottom py-3">
+              @if (note.created_at) {
+                <div>
+                  <small class="text-muted">
+                    {{ note.created_at | date: 'medium' }}
+                  </small>
+                </div>
+              }
+            </div>
+          }
 
-                <strong>
-                  {{ note.title }}
-                </strong>
+          <!-- NOTES PAGINATION -->
 
+          @if (notesTotalPages > 1) {
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <button
+                class="btn btn-sm btn-outline-primary"
+                type="button"
+                [disabled]="notesPage === 1"
+                (click)="previousNotesPage()"
+              >
+                Previous
+              </button>
 
-                @if (note.subject) {
+              <span> Page {{ notesPage }} of {{ notesTotalPages }} </span>
 
-                  <div>
-
-                    <small class="text-muted">
-                      {{ note.subject }}
-                    </small>
-
-                  </div>
-
-                }
-
-
-
-                @if (note.created_at) {
-
-                  <div>
-
-                    <small class="text-muted">
-
-                      {{
-                        note.created_at
-                        | date:'medium'
-                      }}
-
-                    </small>
-
-                  </div>
-
-                }
-
-              </div>
-
-            }
-
-             <!-- NOTES PAGINATION -->
-
-            @if (notesTotalPages > 1) {
-
-              <div class="d-flex justify-content-between
-                       align-items-center mt-4">
-
-                <button class="btn btn-sm btn-outline-primary" type="button" [disabled]="notesPage === 1" (click)="previousNotesPage()">
-
-                  Previous
-
-                </button>
-
-
-                <span>
-
-                  Page {{ notesPage }}
-                  of {{ notesTotalPages }}
-
-                </span>
-
-
-                <button class="btn btn-sm btn-outline-primary" type="button" [disabled]="notesPage === notesTotalPages" (click)="nextNotesPage()">
-
-                  Next
-
-                </button>
-
-              </div>
-
-            }
-
+              <button
+                class="btn btn-sm btn-outline-primary"
+                type="button"
+                [disabled]="notesPage === notesTotalPages"
+                (click)="nextNotesPage()"
+              >
+                Next
+              </button>
+            </div>
+          }
         </div>
-
       </div>
-
     </div>
-
-</div>
+  </div>
 </div>
